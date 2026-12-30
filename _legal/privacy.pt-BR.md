@@ -1,5 +1,11 @@
 # Política de Privacidade
-**Data de vigência: 20 de outubro de 2026**
+**Data de vigência: 30 de janeiro de 2027**
+
+:::box
+Esta política entra em vigor em 30 de janeiro de 2027. Até lá, aplica-se a [política anterior (vigente desde 20 de outubro de 2026)](privacy-2026-10-20.html).
+
+Principais mudanças: incluímos as informações enviadas à Meta para medir os anúncios do nosso jogo (Seções 1, 2, 5, 6, 7 e 8) e os parceiros de publicidade Unity Ads e Mintegral (Seções 1, 5, 6, 7 e 8).
+:::
 
 A V-High Inc. ("nós") protege suas informações pessoais de acordo com a Lei de Proteção de Informações Pessoais da Coreia, a Lei Geral de Proteção de Dados (LGPD) e outras leis aplicáveis. Esta Política de Privacidade explica como tratamos informações pessoais no jogo mobile Archmage Lugh e neste site. A V-High Inc. é a controladora dos dados.
 
@@ -22,7 +28,10 @@ Tratamos apenas o mínimo necessário para operar o jogo. Não coletamos seu nom
 - Dados de cartão, banco e outros meios de pagamento são tratados pela loja de apps (Google, Apple etc.). Nunca os recebemos.
 
 ### Quando você assiste a anúncios
-- Identificador de publicidade (ID de publicidade do Google ou IDFA da Apple), endereço IP e registros de exibição e visualização de anúncios, coletados pelo nosso parceiro de publicidade (Google AdMob) para exibir e medir anúncios. No iOS, o IDFA só é usado se você permitir o rastreamento.
+- Identificador de publicidade (ID de publicidade do Google ou IDFA da Apple), endereço IP e a localização aproximada obtida a partir dele, informações do dispositivo e da rede, registros de uso do app, informações sobre compras no jogo e registros de exibição, visualização e cliques em anúncios, coletados pelos nossos parceiros de publicidade (Google AdMob, Unity Ads, Mintegral) para exibir e medir anúncios e prevenir fraudes. No iOS, o IDFA só é usado se você permitir o rastreamento.
+
+### Quando medimos os anúncios do nosso jogo
+- Identificador de publicidade (ID de publicidade do Google ou IDFA da Apple), registros de instalação e abertura do jogo, conclusão do tutorial, produto, valor e moeda das compras, informações do dispositivo e endereço IP. O SDK da Meta incluído no jogo coleta essas informações e as envia à Meta. No iOS, o IDFA só é enviado se você permitir o rastreamento. Não enviamos à Meta seu ID de jogador, apelido ou e-mail.
 
 ### Quando você entra em contato
 - Seu e-mail, o conteúdo da mensagem e eventuais anexos
@@ -31,7 +40,7 @@ Tratamos apenas o mínimo necessário para operar o jogo. Não coletamos seu nom
 - Fornecer o jogo: criar e identificar contas, salvar e restaurar o progresso, vincular contas entre dispositivos (execução de contrato)
 - Serviços pagos: verificar compras, entregar produtos, tratar arrependimentos e reembolsos, responder dúvidas de compra (execução de contrato e obrigação legal)
 - Ofertas no jogo: personalizar ofertas (como promoções especiais) conforme seu progresso e histórico de compras (por exemplo, total gasto e se comprou recentemente) (legítimo interesse)
-- Publicidade: exibir anúncios com recompensa e medir seu desempenho (legítimo interesse e, quando exigido, consentimento)
+- Publicidade: exibir anúncios com recompensa e medir seu desempenho, além de medir e otimizar os anúncios do nosso jogo no Facebook, no Instagram e em outros serviços da Meta (legítimo interesse e, quando exigido, consentimento)
 - Melhorar os Serviços: estatísticas de uso, correção de bugs, equilíbrio do jogo (legítimo interesse)
 - Prevenir abusos: detectar e punir hacking, programas ilegais e fraudes de pagamento, e impedir a evasão de punições (legítimo interesse)
 - Suporte e avisos: responder contatos, enviar comunicados, tratar disputas (execução de contrato e legítimo interesse)
@@ -53,7 +62,7 @@ Excluímos as informações pessoais sem demora quando sua finalidade é atingid
 - Informações que devemos manter por lei são armazenadas separadamente e usadas apenas para esse fim.
 
 ## 5. Compartilhamento com terceiros
-Não vendemos suas informações pessoais e não as fornecemos a terceiros sem seu consentimento, exceto quando a lei exigir, quando autoridades solicitarem conforme procedimentos legais, ou quando nosso negócio for transferido por fusão ou venda (avisaremos com antecedência).
+Não vendemos suas informações pessoais e não as fornecemos a terceiros sem seu consentimento, exceto quando a lei exigir, quando autoridades solicitarem conforme procedimentos legais, ou quando nosso negócio for transferido por fusão ou venda (avisaremos com antecedência). As Seções 1 e 8 explicam quais informações a Meta e nossos parceiros de publicidade coletam para fins de publicidade e como recusar.
 
 ## 6. Operadores (prestadores de serviço)
 Confiamos os tratamentos abaixo a prestadores de serviço e definimos e supervisionamos as salvaguardas necessárias.
@@ -63,6 +72,9 @@ Confiamos os tratamentos abaixo a prestadores de serviço e definimos e supervis
 Os serviços abaixo tratam informações de forma independente, segundo suas próprias políticas de privacidade:
 - **Google LLC** (Google AdMob, Google Play Games Services, Google Play Faturamento)
 - **Apple Inc.** (Iniciar sessão com a Apple, compras na App Store)
+- **Meta Platforms, Inc.** (eventos de app do SDK da Meta: medição e direcionamento de anúncios)
+- **Unity Technologies SF** (Unity Ads: exibição e medição de anúncios)
+- **Mintegral** (exibição e medição de anúncios)
 - ONE store e outras lojas de apps (compras feitas por meio delas)
 
 ## 7. Transferências internacionais
@@ -84,10 +96,28 @@ Para oferecer os Serviços, transferimos informações pessoais para o exterior 
 - Retenção: conforme a Seção 3
 :::
 
+Você pode limitar as transferências abaixo, relacionadas à publicidade, como descrito na Seção 8 e continuar jogando.
+:::box
+- Destinatário: Meta Platforms, Inc. (contato: [Política de Privacidade da Meta](https://www.facebook.com/privacy/policy))
+- Países: Estados Unidos e outros países onde a Meta opera data centers
+- Quando e como: transmitidas pela rede quando você abre o jogo, conclui o tutorial ou faz uma compra
+- Informações: os dados da Seção 1 usados para medir os anúncios do nosso jogo
+- Finalidade: medição, direcionamento e exibição de anúncios
+- Retenção: até 2 anos, conforme os termos da Meta
+:::
+:::box
+- Destinatários: Unity Technologies SF (contato: [DPO@unity3d.com](mailto:DPO@unity3d.com)), Mintegral (contato: [privacy@mintegral.com](mailto:privacy@mintegral.com))
+- Países: Estados Unidos e outros países onde cada empresa e suas afiliadas têm instalações
+- Quando e como: transmitidas pela rede quando você abre o jogo e quando anúncios são solicitados ou assistidos
+- Informações: os dados descritos em "Quando você assiste a anúncios", na Seção 1
+- Finalidade: exibição e medição de anúncios, prevenção de fraudes
+- Retenção: até 2 anos, conforme a política de cada empresa
+:::
+
 ## 8. Coleta automática e anúncios personalizados
-- O jogo inclui SDKs de análise e publicidade (Firebase, Google AdMob), que coletam seu identificador de publicidade e registros de uso. Este site usa apenas o armazenamento do navegador para lembrar o idioma escolhido e não usa cookies de rastreamento.
-- Nosso parceiro de publicidade pode usar informações comportamentais, como o identificador de publicidade, para exibir anúncios do seu interesse.
-- Como recusar: no Android, acesse Configurações > Google > Anúncios para redefinir ou excluir o ID de publicidade ou desativar anúncios personalizados. No iOS, desative "Permitir que Apps Solicitem Rastreamento" em Ajustes > Privacidade e Segurança > Rastreamento. Você continua podendo jogar, mas os anúncios podem ser menos relevantes.
+- O jogo inclui SDKs de análise e publicidade (Firebase, Google AdMob, Unity Ads, Mintegral, SDK da Meta), que coletam seu identificador de publicidade e registros de uso. Este site usa apenas o armazenamento do navegador para lembrar o idioma escolhido e não usa cookies de rastreamento.
+- Terceiros, incluindo Google, Meta, Unity e Mintegral, podem usar informações comportamentais coletadas neste jogo e em outros apps, como o identificador de publicidade, para medir anúncios e exibir anúncios do seu interesse.
+- Como recusar: no Android, acesse Configurações > Google > Anúncios para redefinir ou excluir o ID de publicidade ou desativar anúncios personalizados. No iOS, desative "Permitir que Apps Solicitem Rastreamento" em Ajustes > Privacidade e Segurança > Rastreamento. Você continua podendo jogar, mas os anúncios podem ser menos relevantes. Se você tem uma conta no Facebook ou no Instagram, também pode ajustar os anúncios personalizados nas preferências de anúncios da Central de Contas da Meta. Nos anúncios da Unity Ads, você pode recusar anúncios personalizados pelo ícone Data Privacy no próprio anúncio.
 - Não exibimos anúncios personalizados a usuários que sabemos ter menos de 14 anos.
 
 ## 9. Seus direitos (LGPD)
