@@ -1,8 +1,8 @@
 # Privacy Policy
-**Effective date: January 30, 2027**
+**Effective date: December 30, 2026**
 
 :::box
-This policy takes effect on January 30, 2027. Until then, the [previous policy (effective October 20, 2026)](privacy-2026-10-20.html) applies.
+This policy applies from December 30, 2026. You can still read the [previous policy (effective October 20, 2026)](privacy-2026-10-20.html).
 
 Main changes: we added the information sent to Meta to measure the ads we run for our game (Sections 1, 2, 5, 6, 7 and 8) and our advertising partners Unity Ads and Mintegral (Sections 1, 5, 6, 7 and 8).
 :::

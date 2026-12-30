@@ -1,8 +1,8 @@
 # Política de Privacidade
-**Data de vigência: 30 de janeiro de 2027**
+**Data de vigência: 30 de dezembro de 2026**
 
 :::box
-Esta política entra em vigor em 30 de janeiro de 2027. Até lá, aplica-se a [política anterior (vigente desde 20 de outubro de 2026)](privacy-2026-10-20.html).
+Esta política vale a partir de 30 de dezembro de 2026. Você ainda pode consultar a [política anterior (vigente desde 20 de outubro de 2026)](privacy-2026-10-20.html).
 
 Principais mudanças: incluímos as informações enviadas à Meta para medir os anúncios do nosso jogo (Seções 1, 2, 5, 6, 7 e 8) e os parceiros de publicidade Unity Ads e Mintegral (Seções 1, 5, 6, 7 e 8).
 :::
