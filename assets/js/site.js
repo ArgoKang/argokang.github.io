@@ -3,6 +3,7 @@
 	- Header turns solid once the page scrolls; mobile menu toggle.
 	- Highlights the nav link of the section in view.
 	- Fades sections in as they scroll into view.
+	- Game clips play on tap, one at a time, in the visitor's language.
 	- Contact form opens the visitor's email app with the message filled in.
 */
 
@@ -111,6 +112,51 @@
 				['--rx', '--ry', '--mx', '--my'].forEach(function(name) { card.style.removeProperty(name); });
 			});
 		});
+	}
+
+	// Game clips. The captions are burned into the picture, so each language has its own file.
+	var clips = Array.prototype.map.call(document.querySelectorAll('.clip'), function(el) {
+		return { el: el, name: el.getAttribute('data-clip'), video: el.querySelector('video'), button: el.querySelector('.clip-toggle') };
+	});
+
+	function setClipPlaying(clip, playing) {
+		clip.el.classList.toggle('is-playing', playing);
+		clip.button.setAttribute('aria-label', window.I18N.t(playing ? 'games.clip.pause' : 'games.clip.play'));
+	}
+
+	function loadClips() {
+		clips.forEach(function(clip) {
+			var base = 'videos/archmage_lugh/' + clip.name + '.' + window.I18N.current();
+			clip.video.pause();
+			clip.video.poster = base + '.jpg';
+			clip.video.src = base + '.mp4';
+			setClipPlaying(clip, false);
+		});
+	}
+
+	if (clips.length && window.I18N) {
+		clips.forEach(function(clip) {
+			clip.button.addEventListener('click', function() {
+				if (!clip.video.paused)
+					return clip.video.pause();
+
+				clips.forEach(function(other) {
+					if (other !== clip)
+						other.video.pause();
+				});
+
+				var started = clip.video.play();
+				if (started)
+					started.catch(function() { setClipPlaying(clip, false); });
+			});
+
+			clip.video.addEventListener('play', function() { setClipPlaying(clip, true); });
+			clip.video.addEventListener('pause', function() { setClipPlaying(clip, false); });
+			clip.video.addEventListener('ended', function() { clip.video.load(); }); // Back to the poster.
+		});
+
+		loadClips();
+		document.addEventListener('i18n:change', loadClips);
 	}
 
 	// Contact form.

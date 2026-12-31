@@ -57,6 +57,12 @@
 			'games.lugh2.text': 'Every boss leaves something behind. Its body becomes a minion. Its weapon becomes your gear. Its power becomes an Archmagic.',
 			'games.lugh3.title': 'One choice. Triple the growth.',
 			'games.lugh3.text': 'One card adds an ally. One Archmagic transforms a legion all your own!',
+			'games.clips.title': 'See it in action.',
+			'games.clip.absorb': 'Absorb the dragon',
+			'games.clip.sweep': 'Never alone',
+			'games.clip.boss': 'Boss after boss',
+			'games.clip.play': 'Play video',
+			'games.clip.pause': 'Pause video',
 
 			'about.title': 'About',
 			'about.text': 'We make games you can start in a second and think about all day. Bright on the outside. Deep on the inside.',
@@ -105,7 +111,7 @@
 
 
 			'contact.title': 'Contact',
-			'contact.text': 'Questions, ideas, or just want to say hi?',
+			'contact.text': 'Questions or ideas? We’d love to hear from you.',
 			'contact.name': 'Name',
 			'contact.email': 'Email',
 			'contact.message': 'Message',
@@ -155,6 +161,12 @@
 			'games.lugh2.text': '보스는 모든 것을 남긴다. 본체는 하수인으로. 무기는 나의 장비로. 힘은 대마법으로.',
 			'games.lugh3.title': '한 번의 선택, 세 배의 성장.',
 			'games.lugh3.text': '카드 한 장에 아군이 늘고, 대마법 한 장에 바뀌는 나만의 군단!',
+			'games.clips.title': '영상으로 만나는 루.',
+			'games.clip.absorb': '빙룡을 흡수하다',
+			'games.clip.sweep': '혼자가 아니다',
+			'games.clip.boss': '보스, 또 보스',
+			'games.clip.play': '영상 재생',
+			'games.clip.pause': '영상 일시정지',
 
 			'about.title': '소개',
 			'about.text': '1초 만에 시작해서, 하루 종일 생각나는 게임을 만듭니다. 겉은 밝고 경쾌하게. 속은 깊고 단단하게.',
@@ -203,7 +215,7 @@
 
 
 			'contact.title': '문의',
-			'contact.text': '궁금한 점, 제안, 그냥 인사라도 좋아요.',
+			'contact.text': '궁금한 점이나 제안이 있다면 편하게 보내 주세요.',
 			'contact.name': '이름',
 			'contact.email': '이메일',
 			'contact.message': '메시지',
@@ -253,6 +265,12 @@
 			'games.lugh2.text': 'Todo chefe deixa algo para trás. O corpo vira lacaio. A arma vira seu equipamento. O poder vira Arquimagia.',
 			'games.lugh3.title': 'Uma escolha. Crescimento triplo.',
 			'games.lugh3.text': 'Uma carta traz um aliado. Uma Arquimagia transforma uma legião só sua!',
+			'games.clips.title': 'Veja em ação.',
+			'games.clip.absorb': 'Absorva o dragão',
+			'games.clip.sweep': 'Nunca sozinho',
+			'games.clip.boss': 'Chefe após chefe',
+			'games.clip.play': 'Reproduzir vídeo',
+			'games.clip.pause': 'Pausar vídeo',
 
 			'about.title': 'Sobre',
 			'about.text': 'Fazemos jogos que você começa em um segundo e não para de pensar o dia todo. Leves por fora. Profundos por dentro.',
@@ -301,7 +319,7 @@
 
 
 			'contact.title': 'Contato',
-			'contact.text': 'Dúvidas, ideias ou só quer dizer oi?',
+			'contact.text': 'Tem dúvidas ou sugestões? Fale com a gente.',
 			'contact.name': 'Nome',
 			'contact.email': 'E-mail',
 			'contact.message': 'Mensagem',
@@ -401,6 +419,8 @@
 		var select = document.getElementById('lang-select');
 		if (select)
 			select.value = current;
+
+		document.dispatchEvent(new CustomEvent('i18n:change'));
 	}
 
 	function buildSelector() {
