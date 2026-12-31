@@ -144,6 +144,16 @@ a { color: inherit; }
 
 .btn svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
 
+.btn-discord {
+	align-self: flex-start;
+	background: #5865f2;
+	color: #fff;
+	box-shadow: 0 10px 30px -10px rgba(88, 101, 242, 0.8);
+}
+
+.btn-discord:hover { box-shadow: 0 14px 36px -10px rgba(88, 101, 242, 1); }
+.btn-discord svg { width: 20px; height: 20px; stroke: none; fill: currentColor; }
+
 .chip {
 	display: inline-flex;
 	align-items: center;

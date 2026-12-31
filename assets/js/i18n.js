@@ -44,6 +44,7 @@
 			'games.title': 'Games',
 			'games.iconAlt': 'Archmage Lugh app icon',
 			'games.comingSoon': 'Coming Soon',
+			'games.discord': 'Join our Discord',
 			'games.platforms': 'Android &middot; iOS',
 			'games.nowBuilding': 'Now building',
 
@@ -120,6 +121,7 @@
 			'contact.err.required': 'Please fill in your name, email and message.',
 			'contact.err.email': 'Please check your email address.',
 			'contact.info.email': 'Email',
+			'contact.info.discord': 'Discord',
 
 			'footer.tos': 'Terms of Service',
 			'footer.privacy': 'Privacy Policy',
@@ -148,6 +150,7 @@
 			'games.title': '게임',
 			'games.iconAlt': 'Archmage Lugh 앱 아이콘',
 			'games.comingSoon': '출시 예정',
+			'games.discord': '디스코드 참여하기',
 			'games.platforms': 'Android &middot; iOS',
 			'games.nowBuilding': '제작 중',
 
@@ -224,6 +227,7 @@
 			'contact.err.required': '이름, 이메일, 메시지를 모두 입력해 주세요.',
 			'contact.err.email': '이메일 주소를 확인해 주세요.',
 			'contact.info.email': '이메일',
+			'contact.info.discord': '디스코드',
 
 			'footer.tos': '이용약관',
 			'footer.privacy': '개인정보처리방침',
@@ -252,6 +256,7 @@
 			'games.title': 'Jogos',
 			'games.iconAlt': 'Ícone do app Archmage Lugh',
 			'games.comingSoon': 'Em breve',
+			'games.discord': 'Entre no nosso Discord',
 			'games.platforms': 'Android &middot; iOS',
 			'games.nowBuilding': 'Em produção',
 
@@ -328,6 +333,7 @@
 			'contact.err.required': 'Preencha seu nome, e-mail e mensagem.',
 			'contact.err.email': 'Verifique seu endereço de e-mail.',
 			'contact.info.email': 'E-mail',
+			'contact.info.discord': 'Discord',
 
 			'footer.tos': 'Termos de Serviço',
 			'footer.privacy': 'Política de Privacidade',
