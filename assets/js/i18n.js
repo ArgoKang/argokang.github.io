@@ -161,7 +161,7 @@
 			'games.lugh2.text': '보스는 모든 것을 남긴다. 본체는 하수인으로. 무기는 나의 장비로. 힘은 대마법으로.',
 			'games.lugh3.title': '한 번의 선택, 세 배의 성장.',
 			'games.lugh3.text': '카드 한 장에 아군이 늘고, 대마법 한 장에 바뀌는 나만의 군단!',
-			'games.clips.title': '영상으로 만나는 루.',
+			'games.clips.title': '전투 미리 보기',
 			'games.clip.absorb': '빙룡을 흡수하다',
 			'games.clip.sweep': '혼자가 아니다',
 			'games.clip.boss': '보스, 또 보스',
