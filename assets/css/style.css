@@ -436,18 +436,36 @@ a { color: inherit; }
 	color: var(--faint);
 }
 
+/* Two chevrons that light up one after the other, like a gentle push downwards. */
 .scroll-cue i {
-	width: 2px; height: 26px;
-	background: linear-gradient(var(--cyan), transparent);
-	animation: drip 1.8s ease-in-out infinite;
-	transform-origin: top;
+	position: relative;
+	width: 22px; height: 22px;
+	animation: cue-bob 1.8s ease-in-out infinite;
 }
 
-@keyframes drip {
-	0% { transform: scaleY(0); opacity: 1; }
-	70% { transform: scaleY(1); opacity: 1; }
-	100% { transform: scaleY(1); opacity: 0; }
+.scroll-cue i::before,
+.scroll-cue i::after {
+	content: '';
+	position: absolute;
+	left: 50%; top: 0;
+	width: 11px; height: 11px;
+	margin-left: -5.5px;
+	border: solid var(--cyan);
+	border-width: 0 2.5px 2.5px 0;
+	border-radius: 2px;
+	transform: rotate(45deg);
+	animation: cue-glow 1.8s ease-in-out infinite;
 }
+
+.scroll-cue i::after { top: 8px; animation-delay: 0.25s; }
+
+.scroll-cue:hover { color: var(--ink); }
+
+/* The letter spacing also adds a gap after the last letter; drop it to stay centred over the arrow. */
+.scroll-cue span { margin-right: -0.3em; }
+
+@keyframes cue-bob { 50% { transform: translateY(5px); } }
+@keyframes cue-glow { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
 
 /* ---------- Marquee ---------- */
 
