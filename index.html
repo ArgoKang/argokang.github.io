@@ -47,24 +47,36 @@
 			<section class="hero" id="intro">
 				<div class="hero-beams" aria-hidden="true"></div>
 				<div class="halftone" aria-hidden="true"></div>
-				<img class="hero-lugh" src="images/archmage_lugh/lugh.png" alt="" aria-hidden="true" />
 				<div class="hero-inner">
 					<h1 class="wordmark prism-text">V-High</h1>
 					<p class="slogan">Make V, <em>Raise High!</em></p>
 					<div class="hero-chip"><a class="chip chip-live" href="#games" style="text-decoration:none"><span data-i18n="hero.chip">Archmage Lugh &mdash; Coming Soon</span></a></div>
+					<a class="scroll-cue" href="#games"><span data-i18n="hero.scroll">Scroll</span><i></i></a>
 				</div>
-				<a class="scroll-cue" href="#games"><span data-i18n="hero.scroll">Scroll</span><i></i></a>
 			</section>
 
-			<div class="marquee" aria-hidden="true">
-				<div class="marquee-track"><span>Make V, Raise High! &#10022;</span><span>Archmage Lugh &#10022;</span><span>Coming Soon &#10022;</span><span>V-High &#10022;</span> <span>Make V, Raise High! &#10022;</span><span>Archmage Lugh &#10022;</span><span>Coming Soon &#10022;</span><span>V-High &#10022;</span></div>
+			<!-- Lugh and his legion run up the tilted bar, against the flow of the text. -->
+			<div class="runway" aria-hidden="true">
+				<div class="marquee">
+					<div class="marquee-track"><span>Make V, Raise High! &#10022;</span><span>Archmage Lugh &#10022;</span><span>Coming Soon &#10022;</span><span>V-High &#10022;</span> <span>Make V, Raise High! &#10022;</span><span>Archmage Lugh &#10022;</span><span>Coming Soon &#10022;</span><span>V-High &#10022;</span></div>
+				</div>
+				<div class="legion">
+					<div class="runner run-lugh"><i></i></div>
+					<div class="runner run-wolf"><i></i></div>
+					<div class="runner run-knight"><i></i></div>
+					<div class="runner run-goblin"><i></i></div>
+					<div class="runner run-gorilla"><i></i></div>
+					<div class="runner run-shroom"><i></i></div>
+					<div class="runner run-beat"><i></i></div>
+					<div class="runner run-slime"><i></i></div>
+					<div class="runner run-dragon"><i></i></div>
+				</div>
 			</div>
 
 			<!-- Games -->
 			<section class="section games" id="games">
 				<div class="wrap">
 					<header class="section-head reveal">
-						<p class="kicker"><b>01</b> <span data-i18n="nav.games">Games</span></p>
 						<h2 class="display section-title" data-i18n="games.title">Games</h2>
 					</header>
 
@@ -136,7 +148,7 @@
 				<div class="halftone" aria-hidden="true"></div>
 				<div class="wrap">
 					<header class="section-head reveal">
-						<p class="kicker"><b>02</b> <span data-i18n="nav.about">About</span></p>
+						<p class="kicker"><span data-i18n="nav.about">About</span></p>
 						<h2 class="sr-only" data-i18n="about.title">About</h2>
 						<p class="display about-lead" data-i18n="about.text">We make games you can start in a second and think about all day. Bright on the outside. Deep on the inside.</p>
 					</header>
@@ -226,8 +238,7 @@
 			</section>
 
 			<!-- Career — hidden for now. To bring it back: remove the "hidden" attribute below,
-			     uncomment the Career nav link in the header, unhide the Careers email in Contact,
-			     and renumber the Contact kicker to 04. -->
+			     uncomment the Career nav link in the header, and unhide the Careers email in Contact. -->
 			<section class="section career" id="career" hidden>
 				<div class="wrap">
 					<div class="career-grid">
@@ -236,7 +247,6 @@
 							<span class="stamp" data-i18n="career.stamp">Join the legion</span>
 						</div>
 						<div class="reveal">
-							<p class="kicker"><b>03</b> <span data-i18n="nav.career">Career</span></p>
 							<h2 class="display section-title" data-i18n="career.title">Career</h2>
 							<p class="lead" data-i18n="career.text">Great games are made by people who can't stop playing them. If that's you, let's talk.</p>
 							<div class="roles">
@@ -255,7 +265,6 @@
 			<section class="section contact" id="contact">
 				<div class="wrap">
 					<header class="section-head reveal">
-						<p class="kicker"><b>03</b> <span data-i18n="nav.contact">Contact</span></p>
 						<h2 class="display section-title prism-text" data-i18n="contact.title">Contact</h2>
 						<p class="lead" data-i18n="contact.text">Questions or ideas? We’d love to hear from you.</p>
 					</header>

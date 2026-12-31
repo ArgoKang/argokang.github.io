@@ -346,7 +346,7 @@ a { color: inherit; }
 	place-items: center;
 	overflow: hidden;
 	isolation: isolate;
-	padding: calc(var(--header-h) + 40px) 0 120px;
+	padding: calc(var(--header-h) + 24px) 0 clamp(150px, min(13vw, 25vh), 220px);
 	background:
 		radial-gradient(ellipse at 50% 40%, #241a4a 0%, rgba(36, 26, 74, 0) 60%),
 		var(--bg);
@@ -396,7 +396,7 @@ a { color: inherit; }
 .wordmark {
 	font-family: var(--font-display);
 	font-weight: 900;
-	font-size: clamp(76px, 17vw, 240px);
+	font-size: clamp(76px, min(17vw, 26vh), 240px);
 	line-height: 0.9;
 	letter-spacing: -0.045em;
 	margin: 0;
@@ -422,26 +422,10 @@ a { color: inherit; }
 
 .hero-chip { margin-top: 34px; }
 
-.hero-lugh {
-	position: absolute;
-	right: max(2vw, calc(50% - 680px));
-	bottom: 8%;
-	width: clamp(150px, 20vw, 300px);
-	z-index: -1;
-	filter: drop-shadow(0 0 40px rgba(255, 107, 157, 0.5));
-	animation: float 5s ease-in-out infinite;
-}
-
-@keyframes float {
-	0%, 100% { transform: translateY(0) rotate(-4deg); }
-	50% { transform: translateY(-18px) rotate(3deg); }
-}
-
+/* Sits under the chip, clear of the legion and the bar at the bottom. */
 .scroll-cue {
-	position: absolute;
-	left: 50%; bottom: 28px;
-	transform: translateX(-50%);
-	display: grid;
+	display: inline-grid;
+	margin-top: 26px;
 	justify-items: center;
 	gap: 8px;
 	font-size: 11px;
@@ -453,7 +437,7 @@ a { color: inherit; }
 }
 
 .scroll-cue i {
-	width: 2px; height: 36px;
+	width: 2px; height: 26px;
 	background: linear-gradient(var(--cyan), transparent);
 	animation: drip 1.8s ease-in-out infinite;
 	transform-origin: top;
@@ -465,21 +449,24 @@ a { color: inherit; }
 	100% { transform: scaleY(1); opacity: 0; }
 }
 
-@media (max-width: 700px) {
-	.hero-lugh { right: 50%; transform: translateX(50%); bottom: 90px; opacity: 0.35; animation: none; }
-}
-
 /* ---------- Marquee ---------- */
 
-.marquee {
+/* Phones widen the page to fit anything that sticks out sideways, even with overflow hidden on the body. */
+main { overflow-x: clip; }
+
+/* A little wider than the screen, so the tilt leaves no gap at the edges. */
+.runway {
 	position: relative;
 	z-index: 2;
-	margin: -34px 0 0;
+	margin: -34px -12px 0;
+	transform: rotate(-2deg);
+}
+
+.marquee {
 	padding: 16px 0;
 	background: var(--prism-loop);
 	background-size: 200% 100%;
 	color: #120d22;
-	transform: rotate(-2deg);
 	overflow: hidden;
 	box-shadow: 0 20px 50px -20px rgba(157, 78, 221, 0.8);
 	animation: prism-slide 12s linear infinite;
@@ -488,7 +475,7 @@ a { color: inherit; }
 .marquee-track {
 	display: flex;
 	width: max-content;
-	animation: marquee 28s linear infinite;
+	animation: marquee 18s linear infinite;
 }
 
 .marquee-track span {
@@ -504,6 +491,92 @@ a { color: inherit; }
 @keyframes marquee {
 	to { transform: translateX(-50%); }
 }
+
+/* Lugh leads his legion up the bar. The sprites are the in-game run cycles.
+   The row starts at the right and simply runs off the left edge when the screen is narrow. */
+.legion {
+	--u: clamp(62px, min(6.8vw, 11.5vh), 116px);
+	position: absolute;
+	right: max(calc(3vw + 12px), calc(50% - 780px));
+	bottom: calc(100% - 8px);
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-end;
+	pointer-events: none;
+}
+
+/* Soft light along the bar, so black legs stay visible on the dark background. */
+.runway::before {
+	content: '';
+	position: absolute;
+	left: 0; right: 0; bottom: 100%;
+	height: clamp(110px, 13vw, 200px);
+	background: linear-gradient(0deg, rgba(157, 78, 221, 0.5), rgba(157, 78, 221, 0.16) 45%, transparent);
+	pointer-events: none;
+}
+
+/* One runner: --n frames in a row over --d seconds, --h tall (in --u), feet --g above the bottom of the cell. */
+.runner {
+	position: relative;
+	flex: none;
+	height: calc(var(--u) * var(--h));
+	aspect-ratio: var(--ratio);
+	margin: 0 calc(var(--u) * -0.2) calc(var(--u) * var(--h) * var(--g) * -1);
+	animation: runner-drift 7s ease-in-out infinite alternate;
+}
+
+.runner:nth-child(2n) { animation-duration: 5s; animation-delay: -2s; }
+.runner:nth-child(3n) { animation-duration: 6s; animation-delay: -4s; }
+
+.runner i {
+	position: absolute;
+	inset: 0;
+	background: 0 0 / calc(var(--n) * 100%) 100% no-repeat;
+	animation: run var(--d) steps(var(--n)) infinite;
+}
+
+/* N frames sit at 0, 1/(N-1), 2/(N-1)...; ending one step past the last shows each for the same time. */
+@keyframes run { to { background-position-x: calc(100% * var(--n) / (var(--n) - 1)); } }
+
+@keyframes runner-drift {
+	from { transform: translateX(calc(var(--u) * 0.07)); }
+	to { transform: translateX(calc(var(--u) * -0.07)); }
+}
+
+/* Lugh: 20 frames in a 5 x 4 sheet. */
+.run-lugh { --ratio: 418 / 434; --h: 1.95; --g: 0.037; z-index: 2; margin-left: 0; }
+
+.run-lugh i {
+	background: url('../../images/archmage_lugh/lugh_run.webp') 0 0 / 500% 400% no-repeat;
+	animation: run-x 0.2s steps(5) infinite, run-y 0.8s steps(4) infinite;
+}
+
+.run-lugh::before {
+	content: '';
+	position: absolute;
+	inset: -10% -14% 6%;
+	background: radial-gradient(closest-side, rgba(255, 107, 157, 0.55), rgba(157, 78, 221, 0.25) 55%, transparent);
+}
+
+@keyframes run-x { to { background-position-x: 125%; } }
+@keyframes run-y { to { background-position-y: 133.3333%; } }
+
+.run-wolf { --n: 4; --d: 0.37s; --ratio: 191 / 141; --h: 1.3; --g: 0.17; z-index: 1; }
+.run-wolf i { background-image: url('../../images/archmage_lugh/legion/wolf.webp'); }
+.run-knight { --n: 8; --d: 0.83s; --ratio: 231 / 188; --h: 2.1; --g: 0.15; }
+.run-knight i { background-image: url('../../images/archmage_lugh/legion/knight.webp'); }
+.run-goblin { --n: 4; --d: 0.37s; --ratio: 193 / 196; --h: 1.45; --g: 0.143; z-index: 1; }
+.run-goblin i { background-image: url('../../images/archmage_lugh/legion/goblin.webp'); }
+.run-gorilla { --n: 6; --d: 0.8s; --ratio: 206 / 163; --h: 2.0; --g: 0.14; }
+.run-gorilla i { background-image: url('../../images/archmage_lugh/legion/gorilla.webp'); }
+.run-shroom { --n: 4; --d: 0.53s; --ratio: 152 / 179; --h: 1.2; --g: 0.173; z-index: 1; }
+.run-shroom i { background-image: url('../../images/archmage_lugh/legion/shroom.webp'); }
+.run-beat { --n: 4; --d: 0.6s; --ratio: 194 / 194; --h: 1.75; --g: 0.113; }
+.run-beat i { background-image: url('../../images/archmage_lugh/legion/beat.webp'); }
+.run-slime { --n: 3; --d: 0.5s; --ratio: 140 / 158; --h: 2.05; --g: 0.12; }
+.run-slime i { background-image: url('../../images/archmage_lugh/legion/slime.webp'); }
+.run-dragon { --n: 8; --d: 0.78s; --ratio: 217 / 223; --h: 3.1; --g: 0.112; }
+.run-dragon i { background-image: url('../../images/archmage_lugh/legion/dragon.webp'); }
 
 /* ---------- Sections ---------- */
 
@@ -524,15 +597,6 @@ a { color: inherit; }
 	letter-spacing: 0.28em;
 	text-transform: uppercase;
 	color: var(--faint);
-}
-
-.kicker b {
-	font-family: var(--font-display);
-	letter-spacing: 0;
-	background: var(--prism);
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
 }
 
 .kicker::after {
