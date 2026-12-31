@@ -768,6 +768,8 @@ html:not([lang="ko"]) .fg-name {
 	.clip-list {
 		display: flex;
 		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
 		scroll-snap-type: x mandatory;
 		margin: 0 calc(var(--gutter) * -1);
 		padding: 0 var(--gutter) 24px;
@@ -854,92 +856,82 @@ html:not([lang="ko"]) .fg-name {
 	position: relative;
 	display: flex;
 	flex-direction: column;
-	border-radius: 24px;
-	padding: 10px;
-	background: #f6f3ff;
-	color: #120d22;
-	box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+	border: 3px solid transparent;
+	border-radius: 26px;
+	background:
+		linear-gradient(180deg, #1d1836, #131024) padding-box,
+		linear-gradient(160deg, var(--c1), var(--c2)) border-box;
+	box-shadow: 0 26px 50px -28px var(--c1);
 	transform: rotateX(var(--ry)) rotateY(var(--rx));
-	transform-style: preserve-3d;
 	transition: transform 0.25s ease, box-shadow 0.25s ease;
-	overflow: hidden;
 }
 
 .mcard.reveal.is-in { transform: rotateX(var(--ry)) rotateY(var(--rx)); }
 
-.mcard:hover { box-shadow: 0 30px 60px -20px color-mix(in srgb, var(--c1) 70%, transparent), 0 0 0 1px rgba(255, 255, 255, 0.6) inset; }
-
+/* The monster stands in a burst of light in its own two colors. */
 .mcard-art {
 	position: relative;
-	aspect-ratio: 5 / 4;
-	border-radius: 16px;
-	overflow: hidden;
+	aspect-ratio: 1 / 1;
+	border-radius: 23px 23px 0 0;
 	background:
-		radial-gradient(rgba(255, 255, 255, 0.35) 1.4px, transparent 1.8px) 0 0 / 12px 12px,
-		radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.45), transparent 60%),
-		linear-gradient(150deg, var(--c1), var(--c2));
-	display: grid;
-	place-items: center;
+		radial-gradient(ellipse 34% 6% at 50% 86%, rgba(18, 13, 34, 0.5), transparent),
+		radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.75), transparent 48%),
+		repeating-conic-gradient(from 6deg at 50% 60%, rgba(255, 255, 255, 0.2) 0deg 12deg, transparent 12deg 30deg),
+		linear-gradient(160deg, var(--c1), var(--c2));
 }
 
 .mcard-art img {
+	position: absolute;
+	left: 14%; bottom: 10%;
 	width: 72%;
-	filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+	filter: drop-shadow(0 10px 12px rgba(18, 13, 34, 0.35));
+	transform-origin: 50% 90%;
 	transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1.4);
 }
 
-.mcard:hover .mcard-art img { transform: scale(1.08) translateY(-4px); }
-
-.mcard-no {
-	position: absolute;
-	top: 12px; left: 14px;
-	font-family: var(--font-display);
-	font-weight: 800;
-	font-size: 13px;
-	color: #120d22;
-	background: rgba(255, 255, 255, 0.85);
-	padding: 4px 9px;
-	border-radius: 8px;
-}
-
+/* Name plate across the bottom edge of the art. */
 .mcard-name {
 	position: absolute;
-	left: 50%; bottom: 10px;
-	transform: translateX(-50%);
-	white-space: nowrap;
-	font-size: 12px;
-	font-weight: 800;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
+	left: 18px; bottom: -17px;
+	z-index: 1;
+	max-width: calc(100% - 36px);
+	padding: 8px 18px;
+	background: #120d22;
+	border-left: 6px solid var(--c1);
 	color: #fff;
-	background: rgba(18, 13, 34, 0.75);
-	padding: 5px 12px;
-	border-radius: 999px;
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 800;
+	line-height: 1.2;
+	transform: rotate(-2deg) skewX(-8deg);
 }
+
+html[lang="ko"] .mcard-name { font-family: var(--font-body); font-size: 18px; font-weight: 900; }
 
 /* The monster's line, as a comic speech bubble. */
 .mcard-bubble {
 	position: absolute;
-	top: 12px; right: 12px;
+	top: 16px; right: 16px;
 	z-index: 1;
-	max-width: 58%;
+	max-width: 74%;
 	margin: 0;
-	padding: 7px 12px;
+	padding: 8px 14px;
 	border-radius: 14px;
 	background: #fff;
 	color: #120d22;
-	font-size: 13px;
+	font-size: 14px;
 	font-weight: 800;
 	line-height: 1.3;
+	word-break: keep-all;
 	box-shadow: 3px 3px 0 #120d22;
 	border: 2px solid #120d22;
-	transform: rotate(3deg);
+	transform: rotate(2deg);
 }
 
 .mcard-bubble::after {
 	content: '';
 	position: absolute;
-	left: 18px; bottom: -9px;
+	left: 26px; bottom: -9px;
 	width: 12px; height: 12px;
 	background: #fff;
 	border-right: 2px solid #120d22;
@@ -947,20 +939,20 @@ html:not([lang="ko"]) .fg-name {
 	transform: rotate(45deg) skew(10deg, 10deg);
 }
 
-.mcard-body { padding: 18px 12px 14px; }
+.mcard-body { padding: 38px 22px 26px; }
 
 .mcard-body h3 {
-	margin: 0 0 8px;
+	margin: 0 0 10px;
 	font-family: var(--font-display);
 	font-size: 19px;
 	font-weight: 800;
-	line-height: 1.25;
+	line-height: 1.3;
 	letter-spacing: -0.01em;
 }
 
-html[lang="ko"] .mcard-body h3 { font-family: var(--font-body); font-weight: 900; font-size: 20px; }
+html[lang="ko"] .mcard-body h3 { font-family: var(--font-body); font-weight: 900; font-size: 21px; }
 
-.mcard-body p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(18, 13, 34, 0.72); }
+.mcard-body p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
 
 /* Holographic sheen that follows the pointer. */
 .mcard-holo {
@@ -978,7 +970,12 @@ html[lang="ko"] .mcard-body h3 { font-family: var(--font-body); font-weight: 900
 	transition: opacity 0.3s ease;
 }
 
-.mcard:hover .mcard-holo { opacity: 1; }
+/* Mouse only: on touch screens :hover sticks after a tap. */
+@media (hover: hover) and (pointer: fine) {
+	.mcard:hover { box-shadow: 0 34px 64px -24px var(--c1); }
+	.mcard:hover .mcard-art img { transform: scale(1.08); }
+	.mcard:hover .mcard-holo { opacity: 1; }
+}
 
 .about-cta { margin: 56px 0 0; text-align: center; }
 
@@ -986,18 +983,26 @@ html[lang="ko"] .mcard-body h3 { font-family: var(--font-body); font-weight: 900
 	.deck { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Phones: a hand of cards you swipe through. */
+/* Phones: a hand of cards you swipe through.
+   overflow-y must be hidden: with overflow-x alone it becomes auto, and the cards also scroll up and down. */
 @media (max-width: 640px) {
 	.deck {
 		display: flex;
 		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		perspective: none;
 		scroll-snap-type: x mandatory;
-		margin: 0 calc(var(--gutter) * -1);
-		padding: 8px var(--gutter) 24px;
+		margin: 0 calc(var(--gutter) * -1) -40px; /* Room for the glow under the cards. */
+		padding: 8px var(--gutter) 80px;
 		scrollbar-width: none;
 	}
 	.deck::-webkit-scrollbar { display: none; }
 	.mcard { flex: 0 0 78%; scroll-snap-align: center; }
+	.mcard-bubble { top: 12px; right: 12px; max-width: 84%; font-size: 13px; }
+	.mcard-name { font-size: 13px; }
+	/* Cards waiting off-screen must not shift or fade in mid-swipe. */
+	.mcard.reveal, .mcard.reveal.is-in { opacity: 1; transform: none; transition: none; }
 }
 
 /* ---------- Career (section hidden for now; styles kept) ---------- */
